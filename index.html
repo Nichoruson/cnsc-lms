@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus LMS – Dashboard (Mock)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-title">Campus LMS</div>
+            <div class="brand-subtitle">Learning Management System</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm8-6V11a8 8 0 1 0-16 0v5l-2 2v1h20v-1l-2-2Zm-2 1H6v-6a6 6 0 1 1 12 0v6Z"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Messages">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Zm0 12.17L7.17 14H20V6H4v10.17Z"
+              />
+            </svg>
+          </button>
+          <button class="btn btn-quiet" id="logoutBtn" type="button">Logout</button>
+          <div class="user-chip" role="button" tabindex="0" aria-label="User menu">
+            <span class="avatar" aria-hidden="true" id="userAvatar">U</span>
+            <span class="user-name" id="userName">User</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 10l5 5 5-5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="top-nav" aria-label="Primary">
+      <div class="nav-inner">
+        <a class="nav-link active" href="#home">
+          <span class="nav-ic" aria-hidden="true">⌂</span> Home
+        </a>
+        <a class="nav-link" href="#home">
+          <span class="nav-ic" aria-hidden="true">▦</span> Dashboard
+        </a>
+        <a class="nav-link" href="#events">
+          <span class="nav-ic" aria-hidden="true">📅</span> Events
+        </a>
+        <div class="nav-dropdown" data-nav="courses">
+          <button class="nav-link nav-btn" type="button" aria-haspopup="menu" aria-expanded="false" id="coursesBtn">
+            <span class="nav-ic" aria-hidden="true">📚</span> Courses <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="menu" role="menu" aria-labelledby="coursesBtn" id="coursesMenu">
+            <div class="menu-header muted">Loading courses…</div>
+          </div>
+        </div>
+        <a class="nav-link" href="#">
+          <span class="nav-ic" aria-hidden="true">❓</span> Help
+        </a>
+        <div class="nav-spacer"></div>
+        <div class="nav-actions">
+          <button class="btn btn-quiet" type="button">Customize page</button>
+          <button class="btn btn-quiet" type="button">Show blocks</button>
+          <button class="btn btn-quiet" type="button">Standard view</button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" class="page">
+      <section class="announce-bar" aria-label="Announcements">
+        <div class="announce-tabs" role="tablist" aria-label="Announcement tabs">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="announcements">
+            Announcements
+          </button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="updates">
+            Updates
+          </button>
+        </div>
+        <div class="announce-meta">
+          <span class="muted">No new announcements</span>
+          <button class="icon-btn small" type="button" aria-label="Collapse announcements">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 14l5-5 5 5" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" id="courseContentCard" aria-label="Course content">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="title-ic" aria-hidden="true">📂</span>
+            <h2>Course content (sections & files)</h2>
+          </div>
+          <div class="course-actions" id="courseContentActions">
+            <button class="btn btn-pill" type="button" id="addSectionBtn">Add section</button>
+            <button class="btn btn-pill" type="button" id="addFileBtn">Add file</button>
+          </div>
+        </div>
+        <div class="course-body" id="courseSectionsContainer">
+          <div class="muted">No sections yet. Instructors can add the first section.</div>
+        </div>
+      </section>
+
+      <section class="card" id="audioSummarizationCard" aria-label="Audio summarization" style="display: none">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="title-ic" aria-hidden="true">🎧</span>
+            <h2>Audio summarization</h2>
+          </div>
+          <button class="btn btn-pill" type="button" id="openAudioModalBtn">
+            Upload audio for summarization
+          </button>
+        </div>
+        <div class="timeline-empty">
+          <div class="empty-title">Instructor tool</div>
+          <div class="empty-subtitle muted">
+            Record or upload an audio file to summarize the current course content.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="audioModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="audioModalTitle">
+        <div class="modal-head">
+          <div class="modal-title" id="audioModalTitle">Upload audio for summarization</div>
+          <button class="icon-btn small" type="button" id="closeAudioModalBtn" aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="muted small-text">
+            We will check for external audio devices (like USB headsets). The built-in microphone is ignored, and we do
+            not record any audio here—you will upload an existing audio file instead.
+          </p>
+          <button class="btn btn-pill" type="button" id="refreshDevicesBtn">Check connected devices</button>
+          <div id="deviceStatus" class="muted small-text">Devices have not been checked yet.</div>
+          <ul id="deviceList" class="device-list" aria-label="Available audio devices"></ul>
+
+          <label class="field">
+            <span class="label">Browse audio file</span>
+            <input type="file" id="audioFileInput" accept="audio/*" />
+          </label>
+          <div class="muted small-text">
+            Use this to pick an audio file from any connected storage device that your computer can see (USB drive,
+            phone storage, etc.). The file will then be sent to the summarization service.
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-quiet" type="button" id="closeAudioModalFooterBtn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="muted">Mock UI for academic prototyping.</span>
+        <span class="muted">No school branding included.</span>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
